@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Modifica {{libro.titolo}}</h1>
+<form method="post">
+    <label>Titolo: <input name="titolo" value="{{libro.titolo}}"></label>
+    <label>Autore: <input name="autore" value="{{libro.autore}}"></label>
+    <label>Anno: <input type="number" name="anno" value="{{libro.anno}}"></label>
+    <button>Salva</button>
+</form>
+{% endblock %}

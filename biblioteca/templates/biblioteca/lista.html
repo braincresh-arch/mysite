@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista Libri</title>
+</head>
+<body>
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>I nostri libri</h1>
+    <ul>
+        {% for libro in libri %}
+        <li>
+            <a href="{% url 'dettaglio' libro.id %}">
+                {{libro.titolo}} di {{libro.autore}}
+                ({{libro.anno}})
+                {% if libro.genere %}
+                    -{{libro.genere}}
+                {% endif %}
+                <!-- test aggiunta pagine -->
+                {% if libro.pagine %}
+                    -{{libro.pagine}}
+                {% endif %}
+            </a> 
+            | <a href="{% url 'modifica' libro.id %}"> Modifica </a>
+        </li>
+        {% empty %}
+            <li>Nessun libro disponibile</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
+</body>
+</html>

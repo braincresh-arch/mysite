@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1> Aggiungi Libro</h1>
+<form method="post">
+    <label>Titolo: <input name="titolo"></label>
+    <label>Autore: <input name="autore"></label>
+    <label>Anno: <input type="number" name="anno"></label>
+    <button>Aggiungi</button>
+</form>
+{% endblock %}
